@@ -1,0 +1,33 @@
+joy_to_vel_jog:
+  ros__parameters:
+    # 軸マッピング (F710 Linux mode, f710_mapping.yaml と同じ)
+    axis_linear_x: 0
+    axis_linear_y: 1
+    axis_linear_z_up: 5
+    axis_linear_z_down: 2
+    axis_angular_x: 4    # 右スティック Y → ロール
+    axis_angular_y: 3    # 右スティック X → ピッチ
+    axis_angular_z: -1   # 無効 (-1で無効化)
+
+    # ボタンマッピング (F710 Linux mode)
+    button_angular_z_pos: 5  # R1 → ヨー正方向
+    button_angular_z_neg: 4  # L1 → ヨー負方向
+
+    # 速度スケール (m/s, rad/s) — 初回実機テストは 0.05 程度から開始推奨
+    linear_scale: 0.10
+    angular_scale: 0.30
+
+    # send_script 更新レート
+    send_rate: 10.0
+    deadzone: 0.05
+
+    # Velocity Mode タイムアウト (ContinueVLine 引数, 秒 → ms 変換)
+    timeout_zero_vel_sec: 0.2   # → ContinueVLine(200, ...)
+    timeout_stop_sec: 0.5       # → ContinueVLine(..., 500)
+    command_timeout_sec: 0.15   # 無入力でモード終了
+
+    send_script_service: "/send_script"
+
+    # 緊急停止 (オプション)
+    enable_emergency_stop: false
+    button_emergency_stop: 6    # BACK ボタン

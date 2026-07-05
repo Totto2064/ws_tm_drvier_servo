@@ -1,0 +1,25 @@
+joy_to_vel_twist:
+  ros__parameters:
+    command_frame: "flange"
+    velocity_cmd_topic: "/tm_driver/velocity_cmd"
+
+    # 軸マッピング (F710 Linux mode, f710_vel_jog.yaml と同じ)
+    axis_linear_x: 0
+    axis_linear_y: 1
+    axis_linear_z_up: 5
+    axis_linear_z_down: 2
+    axis_angular_x: 4    # 右スティック Y → ロール
+    axis_angular_y: 3    # 右スティック X → ピッチ
+    axis_angular_z: -1   # 無効 (-1で無効化)
+
+    # ボタンマッピング (F710 Linux mode)
+    button_angular_z_pos: 5  # R1 → ヨー正方向
+    button_angular_z_neg: 4  # L1 → ヨー負方向
+
+    # 速度スケール (m/s, rad/s) — 初回実機テストは 0.05 程度から開始推奨
+    linear_scale: 0.10
+    angular_scale: 0.30
+
+    # tm_driver max_update_rate_hz (30) と合わせる
+    publish_rate: 30.0
+    deadzone: 0.05
